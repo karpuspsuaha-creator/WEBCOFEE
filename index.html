@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Coffee - Premium Brews & Cozy Vibes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-mug-hot"></i> Web<span>Coffee</span></div>
+        <ul class="nav-links">
+            <li><a href="home">Home</a></li>
+            <li><a href="menu">Our Menu</a></li>
+            <li><a href="testimoni">Reviews</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Awaken Your Senses <br> with Premium Brews</h1>
+            <p>Crafted by professional baristas using handpicked beans, delivered hot and fresh straight to your doorstep.</p>
+            <a href="menu" class="btn">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Our Best Sellers</h2>
+        <p class="section-subtitle">Pick your favorite blend and elevate your coffee ritual</p>
+        
+        <div class="menu-grid" id="menu-container">
+            </div>
+    </section>
+
+    <section id="testimoni" class="testimoni-section">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Honest reviews from our beloved coffee enthusiasts</p>
+
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"The Iced Latte is absolutely exceptional! Smooth, perfectly balanced espresso with creamy texture. It arrived perfectly chilled. Highly recommended!"</p>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Andini">
+                    <div>
+                        <h4>Amanda Putri</h4>
+                        <span>Regular Customer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"Their pour-over V60 has incredible tasting notes. You can tell they use premium single-origin beans. Best online coffee delivery service in town."</p>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Budi">
+                    <div>
+                        <h4>Brian Santoso</h4>
+                        <span>Coffee Blogger</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="review-text">"The Premium Matcha Latte is flawlessly authentic, earthy, and not overly sweet. Quick response from the WhatsApp admin is a huge plus!"</p>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Siti">
+                    <div>
+                        <h4>Sarah Rahma</h4>
+                        <span>Matcha Lover</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-body" id="cart-items">
+            <p class="empty-text">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price">Total: <span id="cart-total">Rp 0</span></div>
+            <button class="btn-checkout" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+    <footer>
+        <p>&copy; 2026 WebCoffee. All Rights Reserved. Brewed with Passion & Served with Love.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+/* RESET & UTILITIES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #c5a880; /* Elegant Warm Caramel/Coffee Color */
+    --primary-hover: #b3946c;
+    --dark: #1e2229;    /* Espresso Dark Charcoal */
+    --light: #f7f5f2;   /* Creamy Latte White */
+    --white: #ffffff;
+    --shadow: rgba(27, 22, 16, 0.06);
+}
+
+body {
+    background-color: #fdfcfb;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px var(--shadow);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+}
+
+.logo i {
+    color: var(--primary);
+    margin-right: 5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--dark);
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+    color: var(--primary);
+}
+
+.cart-icon span {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: var(--dark);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 50%;
+}
+
+/* HERO SECTION */
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background: url('background-image.png') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    color: var(--white);
+}
+
+.hero-content {
+    /* Kita pasang animasi melayang: nama animasi 'melayang', durasi 4 detik, bergerak halus (ease-in-out), dan muter terus tanpa henti */
+    animation: melayang 4s ease-in-out infinite;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    font-weight: 400;
+    color: #ffffff;
+    
+    /* Bayangan teks tipis dan bersih */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    
+    /* Background samar yang estetik */
+    background: rgba(0, 0, 0, 0.15);
+    padding: 8px 12px;
+    border-radius: 8px;
+    
+    /* SOLUSI NYA DI SINI: */
+    display: block;          /* Memaksa elemen membuat baris baru sendiri */
+    width: fit-content;      /* Lebar kotak background akan otomatis pas mengikuti teks */
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: var(--primary);
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(197, 168, 128, 0.3);
+    transition: 0.3s transform, 0.3s box-shadow, 0.3s background-color;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(197, 168, 128, 0.5);
+}
+
+/* TIMELINE ANIMASI MELAYANG HALUS */
+@keyframes melayang {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px); /* Naik ke atas sejauh 10px pas di tengah durasi */
+    }
+    100% {
+        transform: translateY(0px); /* Kembali ke posisi semula */
+    }
+}
+
+/* MENU SECTION */
+.menu-section {
+    padding: 100px 0 80px 0; 
+    overflow: hidden;        
+
+    /* Efek pudar transparan proporsional di kiri & kanan */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #7e766c;
+    margin-bottom: 60px;
+    font-size: 16px;
+}
+
+.menu-grid {
+    display: flex;               
+    gap: 35px;
+    width: max-content;          
+    padding: 20px 50px;
+    align-items: stretch;        /* SOLUSI 1: Memaksa semua kartu memiliki tinggi yang sama rata */
+    
+    /* Jalankan animasi gerak halus tiada akhir */
+    animation: jalanTerus 45s linear infinite;
+}
+
+/* Slider otomatis pause saat kursor menunjuk area menu */
+.menu-grid:hover {
+    animation-play-state: paused;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column; 
+    width: 280px;                
+    flex-shrink: 0;              
+    /* height: 100%; */          /* SOLUSI 2: Hapus atau komentari height 100% ini agar stretch dari induknya bekerja sempurna */
+    background-color: var(--white);
+    border-radius: 20px;
+    overflow: hidden;       
+    box-shadow: 0 10px 30px var(--shadow);
+    border: 1px solid rgba(197, 168, 128, 0.1);
+    
+    /* EFEK TING TING TING: Transisi membal bouncy */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s;
+}
+
+/* INTERAKSI KARTU KETIKA DISOROT KURSOR */
+.menu-card:hover {
+    transform: scale(1.07) translateY(-12px) rotate(1.5deg); 
+    box-shadow: 0 15px 35px rgba(197, 168, 128, 0.25);
+    border-color: var(--primary);
+}
+
+.menu-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover; 
+    object-position: center;
+    display: block; 
+}
+
+.menu-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column; 
+    flex-grow: 1;           
+}
+
+.menu-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.menu-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.btn-add {
+    margin-top: auto;       
+    width: 100%;
+    padding: 12px;
+    background-color: var(--dark);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s background-color;
+}
+
+.btn-add:hover {
+    background-color: var(--primary);
+    color: var(--dark);
+}
+
+/* SATU KEYFRAME SAJA: Untuk menggeser mulus */
+@keyframes jalanTerus {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}
+
+/* SIDEBAR KERANJANG */
+.cart-sidebar {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 380px;
+    height: 100vh;
+    background-color: var(--white);
+    box-shadow: -10px 0 35px rgba(0,0,0,0.05);
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 25px;
+    border-bottom: 1px solid #f2e0ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--light);
+}
+
+.cart-header h3 {
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.close-cart {
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.2s color;
+}
+
+.close-cart:hover {
+    color: var(--primary);
+}
+
+.cart-body {
+    padding: 25px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.empty-text {
+    text-align: center;
+    color: #a8a29a;
+    margin-top: 50px;
+    font-size: 15px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f5f2ee;
+}
+
+.cart-item-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.cart-item-detail h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.cart-item-detail p {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.cart-item-qty {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--dark);
+}
+
+.cart-item-remove {
+    color: #e06c75;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: 0.2s color;
+}
+
+.cart-item-remove:hover {
+    color: #ff4757;
+}
+
+.cart-footer {
+    padding: 25px;
+    border-top: 1px solid #f5f2ee;
+    background-color: var(--light);
+}
+
+.total-price {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 14px;
+    background-color: #25d366; 
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+    transition: 0.3s transform, 0.3s box-shadow;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(27, 22, 16, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1001;
+    display: none;
+}
+
+.cart-overlay.open {
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--dark);
+    color: #a8a29a;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 14px;
+    border-top: 1px solid rgba(197, 168, 128, 0.1);
+}
+
+/* TESTIMONI SECTION */
+.testimoni-section {
+    padding: 100px 8%;
+    background-color: var(--light);
+}
+
+.testimoni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.testimoni-card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: 0.3s transform;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(197, 168, 128, 0.05);
+}
+
+.testimoni-card:hover {
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: #dfb15b; /* Coffee Gold Star Color */
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.review-text {
+    font-style: italic;
+    color: #5c554e;
+    line-height: 1.7;
+    font-size: 14.5px;
+    margin-bottom: 25px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.user-info h4 {
+    font-size: 16px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.user-info span {
+    font-size: 12px;
+    color: #8c8275;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 38px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .menu-section, .testimoni-section { padding: 60px 5%; }
+}
